@@ -1,0 +1,30 @@
+{
+  "pluginmetadataversion": 2,
+  "name": "Rust Metadata Recover",
+  "type": [
+    "helper"
+  ],
+  "api": [
+    "python3"
+  ],
+  "description": "Recover Rust strings, panic sites and crates",
+  "longdescription": "Recovers the metadata that rustc leaves in Rust binaries: string slices (&str), core::panic::Location records with their source file, line and column, the crates and versions the program was built from, the rustc version and commit, and the origin of functions (standard library, a crate, or the program itself).\n\n## Features\n\n- Detection of Rust from the rustc version string (ELF .comment), /rustc/<commit>/ paths and runtime strings, with a confidence and the evidence.\n- &str pairs (pointer and length) in data whose bytes are valid UTF-8 text in read-only data: the pair is typed RustStr and the bytes a char array.\n- Panic locations typed RustLocation, and a \"panic at file:line:col\" comment at every instruction that refers to one.\n- A crate inventory from registry, git, standard library and workspace source paths, with versions.\n- A \"Rust Origin\" function tag: std, crate@version or first-party, from the panic locations a function refers to, and a bounded caller vote for helpers without evidence.\n- A first-party function list grouped by source file, a report, a JSON export and a command that removes the annotations it added (a tag you added or corrected is kept). Changes are one undo step and run in a background task that can be cancelled.\n\n## Usage\n\nOpen a Rust binary, wait for the analysis and run `Plugins > Rust Metadata Recover > Recover All`. `Plugins > Rust Metadata Recover > Show Report` and `Plugins > Rust Metadata Recover > Show First-Party Functions` change nothing, `Plugins > Rust Metadata Recover > Export JSON...` writes everything found (a list past the export's size cap is cut with a warning), and `Plugins > Rust Metadata Recover > Remove Annotations` takes the changes back.\n\nFunctions are not renamed; demangled names stay as Binary Ninja's Rust demangler made them. cxiao's rust_string_slicer and rust_type_layout_helper_bn are credited in the README; no code from them is used.",
+  "license": {
+    "name": "MIT",
+    "text": "MIT License\n\nCopyright (c) 2026 Kazuma Matsumoto\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "platforms": [
+    "Darwin",
+    "Linux",
+    "Windows"
+  ],
+  "installinstructions": {
+    "Darwin": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Linux": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Windows": "Install via the Extension Manager (Plugins > Manage Extensions)."
+  },
+  "dependencies": {},
+  "version": "1.0.0",
+  "author": "Kazuma Matsumoto",
+  "minimumbinaryninjaversion": 10601
+}
